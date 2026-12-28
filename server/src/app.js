@@ -15,17 +15,28 @@ const createApp = () => {
 
   app.use(helmet());
 
-  const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  const normalizeOrigin = (origin) => String(origin || '').trim().replace(/\/+$/, '');
+
+  const defaultAllowedOrigins = [
+    'http://localhost:5173',
+    'https://client-knuoex54g-kovai-cars.vercel.app',
+  ];
+
+  const envAllowedOrigins = (process.env.CLIENT_URL || '')
     .split(',')
-    .map((origin) => origin.trim());
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
+  const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envAllowedOrigins]));
 
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+        const cleanOrigin = normalizeOrigin(origin);
+        if (!cleanOrigin || allowedOrigins.includes(cleanOrigin) || allowedOrigins.includes('*')) {
           return callback(null, true);
         }
-        return callback(new Error('Not allowed by CORS'));
+        return callback(new Error(`Not allowed by CORS: ${cleanOrigin}`));
       },
       credentials: true,
     })
