@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Wallet, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../api/client';
+import PublicHeader from '../components/PublicHeader';
+import Footer from '../components/Footer';
 
 export default function SignupPage() {
   const { signup } = useAuth();
@@ -45,7 +47,9 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-app-surface">
+    <div className="flex min-h-screen flex-col bg-app-surface">
+      <PublicHeader />
+      <div className="flex flex-1">
       {/* Left Hero Panel */}
       <div className="bg-navy-hero relative hidden flex-1 flex-col justify-between overflow-hidden p-12 text-white lg:flex">
         <div className="flex items-center gap-3">
@@ -206,6 +210,8 @@ export default function SignupPage() {
           </p>
         </div>
       </div>
+      </div>
+      <Footer variant="public" />
     </div>
   );
 }
