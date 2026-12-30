@@ -20,6 +20,7 @@ const createApp = () => {
   const defaultAllowedOrigins = [
     'http://localhost:5173',
     'https://client-knuoex54g-kovai-cars.vercel.app',
+    'https://client-iota-mocha-12.vercel.app',
   ];
 
   const envAllowedOrigins = (process.env.CLIENT_URL || '')

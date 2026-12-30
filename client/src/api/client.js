@@ -1,8 +1,15 @@
 import axios from 'axios';
 
+const DEFAULT_PROD_API_URL = 'https://smartexpense-4yla.onrender.com/api';
+
 function resolveApiBaseUrl() {
   const raw = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
-  if (!raw) return '/api';
+  if (!raw) {
+    if (import.meta.env.PROD) {
+      return DEFAULT_PROD_API_URL;
+    }
+    return '/api';
+  }
   if (raw === '/api' || raw.endsWith('/api')) return raw;
   return `${raw}/api`;
 }
