@@ -58,19 +58,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Contact */}
+          {/* Column 3: Contact Us */}
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Contact
+              Contact Us
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-400">
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                <span>support@smartexpense.app</span>
-              </li>
+            <ul className="mt-4 space-y-3 text-sm text-slate-200">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                <span>+91 98765 43210</span>
+                <a
+                  href="tel:+916382640162"
+                  className="font-medium text-white transition hover:text-emerald-400"
+                >
+                  +91 6382640162
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <a
+                  href="mailto:kiruthikakiruthika59803@gmail.com"
+                  className="break-all font-medium text-white transition hover:text-emerald-400"
+                >
+                  kiruthikakiruthika59803@gmail.com
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
@@ -96,7 +106,7 @@ export default function Footer() {
                 },
                 { href: 'https://www.linkedin.com', label: 'LinkedIn', icon: Linkedin },
                 { href: 'https://x.com', label: 'Twitter', icon: Twitter },
-                { href: 'mailto:support@smartexpense.app', label: 'Email', icon: Mail },
+                { href: 'mailto:kiruthikakiruthika59803@gmail.com', label: 'Email', icon: Mail },
               ].map(({ href, label, icon: Icon }) => (
                 <a
                   key={label}
@@ -116,7 +126,7 @@ export default function Footer() {
         {/* Bottom Copyright & Disclaimer Bar */}
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 md:flex-row md:items-center">
           <p className="font-medium text-slate-300">
-            Copyright &copy; 2026 SmartExpense. All rights reserved.
+            &copy; 2026 SmartExpense. Made by Kiruthika. All Rights Reserved.
           </p>
           <p className="inline-flex items-center gap-1.5 text-amber-300/90">
             <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
