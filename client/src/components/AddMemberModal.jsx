@@ -102,7 +102,7 @@ export default function AddMemberModal({ isOpen, onClose, groupId, onAdded }) {
           />
         </div>
 
-        <div className="rounded-xl border border-blue-100 bg-blue-50/70 px-3.5 py-2.5 text-xs text-slate-600">
+        <div className="rounded-xl border border-slate-200/80 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-slate-600">
           Tip: If the email belongs to an existing account, their profile and UPI ID will link automatically.
           When a new user signs up later with the same email, they will gain access to this group automatically.
         </div>

@@ -144,10 +144,10 @@ export default function GroupDetailPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-blue-banner rounded-3xl p-6 text-white shadow-card">
+      <div className="bg-emerald-hero rounded-3xl p-6 text-white shadow-card">
         <Link
           to="/groups"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-200 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to all groups
@@ -162,7 +162,7 @@ export default function GroupDetailPage() {
               {group.name}
             </h2>
             {group.description && (
-              <p className="mt-1 max-w-2xl text-sm text-blue-100/85">{group.description}</p>
+              <p className="mt-1 max-w-2xl text-sm text-emerald-100/85">{group.description}</p>
             )}
           </div>
 
@@ -210,13 +210,13 @@ export default function GroupDetailPage() {
         {/* Summary Strip */}
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-200">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
               Total Group Spend
             </p>
             <p className="mt-1 text-xl font-extrabold">{formatCurrency(summary.totalSpent)}</p>
           </div>
           <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-200">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
               Your Net Balance
             </p>
             <p
@@ -233,7 +233,7 @@ export default function GroupDetailPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-200">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
               Simplified Transfers Needed
             </p>
             <p className="mt-1 text-xl font-extrabold">
@@ -245,7 +245,7 @@ export default function GroupDetailPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-blue-100 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-slate-200/80 pb-3">
         {[
           { key: 'expenses', label: `Expenses (${expenses.length})`, icon: Receipt },
           {
@@ -262,7 +262,7 @@ export default function GroupDetailPage() {
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
               activeTab === key
                 ? 'bg-navy-900 text-white shadow-sm'
-                : 'border border-blue-100 bg-white text-slate-600 hover:bg-blue-50'
+                : 'border border-slate-200/80 bg-white text-slate-600 hover:bg-emerald-50'
             }`}
           >
             <Icon className="h-4 w-4" />
@@ -277,7 +277,7 @@ export default function GroupDetailPage() {
           {expenses.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px] text-left text-sm">
-                <thead className="bg-blue-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <thead className="bg-emerald-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-5 py-3.5">Title &amp; Date</th>
                     <th className="px-4 py-3.5">Category</th>
@@ -287,9 +287,9 @@ export default function GroupDetailPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-blue-50">
+                <tbody className="divide-y divide-slate-100">
                   {expenses.map((exp) => (
-                    <tr key={exp._id} className="transition hover:bg-blue-50/35">
+                    <tr key={exp._id} className="transition hover:bg-emerald-50/35">
                       <td className="px-5 py-3.5">
                         <p className="font-semibold text-navy-900">{exp.title}</p>
                         <p className="text-xs text-slate-500">{formatDate(exp.date)}</p>
@@ -330,7 +330,7 @@ export default function GroupDetailPage() {
                               setEditingExpense(exp);
                               setShowExpenseModal(true);
                             }}
-                            className="rounded-lg border border-blue-200 p-1.5 text-brandBlue-700 hover:bg-blue-50"
+                            className="rounded-lg border border-emerald-200 p-1.5 text-brandBlue-700 hover:bg-emerald-50"
                             title="Edit expense"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -402,7 +402,7 @@ export default function GroupDetailPage() {
                   simplifiedSettlements.map((txn, idx) => (
                     <div
                       key={`${txn.from.memberId}-${txn.to.memberId}-${idx}`}
-                      className="flex flex-col justify-between gap-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50/60 to-white p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-gradient-to-r from-blue-50/60 to-white p-4 sm:flex-row sm:items-center"
                     >
                       <div>
                         <p className="text-sm font-bold text-navy-900">
@@ -443,7 +443,7 @@ export default function GroupDetailPage() {
                 Positive (+) means to receive; negative (-) means owed.
               </p>
 
-              <div className="mt-4 divide-y divide-blue-50">
+              <div className="mt-4 divide-y divide-slate-100">
                 {balances.map((b) => (
                   <div key={b.memberId} className="flex items-center justify-between gap-3 py-3">
                     <div className="flex items-center gap-3">
@@ -478,12 +478,12 @@ export default function GroupDetailPage() {
           {/* Recorded Manual Settlements History */}
           {settlements.length > 0 && (
             <div className="card overflow-hidden">
-              <div className="border-b border-blue-100 bg-blue-50/60 px-5 py-3.5">
+              <div className="border-b border-slate-200/80 bg-emerald-50/60 px-5 py-3.5">
                 <h3 className="text-sm font-bold text-navy-900">
                   Recorded Settlement History (Manually Confirmed / Unverified)
                 </h3>
               </div>
-              <div className="divide-y divide-blue-50">
+              <div className="divide-y divide-slate-100">
                 {settlements.map((s) => (
                   <div
                     key={s._id}
@@ -520,7 +520,7 @@ export default function GroupDetailPage() {
       {/* Members Tab */}
       {activeTab === 'members' && (
         <div className="card overflow-hidden">
-          <div className="flex items-center justify-between border-b border-blue-100 bg-blue-50/60 px-5 py-4">
+          <div className="flex items-center justify-between border-b border-slate-200/80 bg-emerald-50/60 px-5 py-4">
             <div>
               <h3 className="text-base font-bold text-navy-900">Group Members</h3>
               <p className="text-xs text-slate-500">Add UPI IDs so members can receive settlement links.</p>
@@ -530,7 +530,7 @@ export default function GroupDetailPage() {
               Add Member
             </button>
           </div>
-          <div className="divide-y divide-blue-50">
+          <div className="divide-y divide-slate-100">
             {group.members.map((m) => (
               <div key={m._id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
                 <div className="flex items-center gap-3">
@@ -541,7 +541,7 @@ export default function GroupDetailPage() {
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-bold text-navy-900">{m.name}</p>
                       {m.role === 'admin' && (
-                        <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-brandBlue-700">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-brandBlue-700">
                           Admin
                         </span>
                       )}

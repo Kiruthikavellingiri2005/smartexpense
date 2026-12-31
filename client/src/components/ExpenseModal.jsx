@@ -339,10 +339,10 @@ export default function ExpenseModal({
         </div>
 
         {/* Split Mode Selector */}
-        <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-emerald-50/40 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="label-text mb-0">Split Method</span>
-            <div className="inline-flex rounded-xl border border-blue-200 bg-white p-1">
+            <div className="inline-flex rounded-xl border border-emerald-200 bg-white p-1">
               {[
                 { key: 'equal', label: 'Equal' },
                 { key: 'exact', label: 'Exact (₹)' },
@@ -355,7 +355,7 @@ export default function ExpenseModal({
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     splitType === opt.key
                       ? 'bg-navy-900 text-white shadow-sm'
-                      : 'text-slate-600 hover:bg-blue-50'
+                      : 'text-slate-600 hover:bg-emerald-50'
                   }`}
                 >
                   {opt.label}
@@ -391,7 +391,7 @@ export default function ExpenseModal({
                 <div
                   key={id}
                   className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 transition ${
-                    checked ? 'border-blue-200 bg-white' : 'border-transparent bg-white/50 opacity-70'
+                    checked ? 'border-emerald-200 bg-white' : 'border-transparent bg-white/50 opacity-70'
                   }`}
                 >
                   <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-navy-900">

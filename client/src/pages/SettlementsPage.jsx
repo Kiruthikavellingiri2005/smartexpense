@@ -71,7 +71,7 @@ export default function SettlementsPage() {
         <div className="space-y-5">
           {plans.map((plan) => (
             <div key={plan.groupId} className="card overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 bg-gradient-to-r from-blue-50/80 to-white px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-gradient-to-r from-blue-50/80 to-white px-5 py-4">
                 <div>
                   <Link
                     to={`/groups/${plan.groupId}`}
@@ -98,7 +98,7 @@ export default function SettlementsPage() {
                     {plan.transactions.map((txn, idx) => (
                       <div
                         key={`${txn.from.memberId}-${txn.to.memberId}-${idx}`}
-                        className="flex flex-col justify-between gap-3 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50/40 to-white p-4 sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200/80 bg-gradient-to-br from-blue-50/40 to-white p-4 sm:flex-row sm:items-center"
                       >
                         <div>
                           <p className="text-sm font-bold text-navy-900">
@@ -152,7 +152,7 @@ export default function SettlementsPage() {
       {/* Recorded History */}
       {history.length > 0 && (
         <div className="card overflow-hidden">
-          <div className="border-b border-blue-100 bg-blue-50/60 px-5 py-4">
+          <div className="border-b border-slate-200/80 bg-emerald-50/60 px-5 py-4">
             <h3 className="text-base font-bold text-navy-900">
               Recorded Settlement History (Unverified / Manual)
             </h3>
@@ -169,7 +169,7 @@ export default function SettlementsPage() {
                   <th className="px-5 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-50">
+              <tbody className="divide-y divide-slate-100">
                 {history.map((h) => (
                   <tr key={h._id}>
                     <td className="px-5 py-3 text-slate-600">{formatDate(h.settledAt)}</td>

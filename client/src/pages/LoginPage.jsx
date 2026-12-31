@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Wallet, ShieldCheck, Split, BarChart3, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../api/client';
-import PublicHeader from '../components/PublicHeader';
+import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 export default function LoginPage() {
@@ -30,7 +30,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-app-surface">
-      <PublicHeader />
+      <Navbar />
       <div className="flex flex-1">
         {/* Left Hero Panel */}
         <div className="bg-navy-hero relative hidden flex-1 flex-col justify-between overflow-hidden p-12 text-white lg:flex">
@@ -40,7 +40,7 @@ export default function LoginPage() {
             </div>
             <div>
               <p className="text-lg font-extrabold tracking-tight">Smart Expense Splitter</p>
-              <p className="text-xs font-medium text-blue-200">&amp; Group Wallet</p>
+              <p className="text-xs font-medium text-emerald-200">&amp; Group Wallet</p>
             </div>
           </div>
 
@@ -51,7 +51,7 @@ export default function LoginPage() {
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight">
               Split shared bills with clarity, fairness, and fewer transfers.
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-blue-100/85">
+            <p className="mt-4 text-sm leading-relaxed text-emerald-100/85">
               Track group expenses across trips, teams, and households. Our greedy debt simplification
               algorithm minimizes settlement payments and generates ready-to-use UPI payment links.
             </p>
@@ -68,20 +68,20 @@ export default function LoginPage() {
                 >
                   <Icon className="h-5 w-5 text-emerald-300" />
                   <p className="mt-2.5 text-sm font-bold">{title}</p>
-                  <p className="mt-1 text-xs text-blue-100/75">{text}</p>
+                  <p className="mt-1 text-xs text-emerald-100/75">{text}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <p className="text-xs text-blue-200/70">
+          <p className="text-xs text-emerald-200/70">
             Smart Expense Splitter &amp; Group Wallet • MERN Full-Stack MVP
           </p>
         </div>
 
         {/* Right Form Panel */}
         <div className="flex flex-1 items-center justify-center p-6 sm:p-10">
-          <div className="w-full max-w-md rounded-3xl border border-blue-100 bg-white p-8 shadow-card">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-card">
             <div className="mb-6 flex items-center gap-3 lg:hidden">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900 text-emerald-400">
                 <Wallet className="h-5 w-5" />
@@ -151,7 +151,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <Footer variant="public" />
+      <Footer />
     </div>
   );
 }

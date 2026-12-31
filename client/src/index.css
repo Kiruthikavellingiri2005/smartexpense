@@ -3,71 +3,96 @@
 @tailwind utilities;
 
 @layer base {
-  html,
-  body {
+  html {
+    scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: #0f172a;
-    background-color: #f2f7fd;
+    color: #0a0f0d;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
   }
 }
 
-/* Professional blue-and-white fintech background surfaces */
+/* Premium fintech white / soft emerald webpage surfaces */
 .bg-app-surface {
   background:
-    radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 92% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 35%),
-    linear-gradient(180deg, #eff5fc 0%, #f8fbff 55%, #ffffff 100%);
-  background-attachment: fixed;
+    radial-gradient(circle at 8% 0%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 92% 4%, rgba(6, 78, 59, 0.05) 0%, transparent 38%),
+    #ffffff;
+}
+
+.bg-section-tint {
+  background: linear-gradient(180deg, #f4faf7 0%, #f9fcfa 100%);
+}
+
+.bg-emerald-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 10% 90%, rgba(6, 95, 70, 0.35) 0%, transparent 45%),
+    linear-gradient(135deg, #030a07 0%, #052e16 50%, #064e3b 100%);
 }
 
 .bg-navy-hero {
   background:
-    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
-    linear-gradient(145deg, #071529 0%, #0b1f3a 42%, #173a66 78%, #1d4ed8 100%);
+    radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(5, 150, 105, 0.22) 0%, transparent 42%),
+    linear-gradient(140deg, #040b08 0%, #052e16 48%, #064e3b 100%);
 }
 
 .bg-blue-banner {
   background:
-    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
-    linear-gradient(125deg, #0b1f3a 0%, #153966 58%, #1e40af 100%);
-}
-
-.bg-sidebar-navy {
-  background: linear-gradient(180deg, #08182e 0%, #0b1f3a 55%, #0f2c52 100%);
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.32) 0%, transparent 45%),
+    linear-gradient(125deg, #060e0b 0%, #052e16 55%, #065f46 100%);
 }
 
 @layer components {
   .card {
-    @apply bg-white rounded-2xl border border-blue-100/90 shadow-card;
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300;
   }
 
-  .card-muted {
-    @apply bg-gradient-to-br from-blue-50/70 to-white rounded-2xl border border-blue-100;
+  .card-lift {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:shadow-cardHover;
+  }
+
+  .card-glass {
+    @apply rounded-2xl border border-white/20 bg-white/10 text-white shadow-glass backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/50 hover:bg-white/15;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-all duration-200 hover:scale-[1.03] hover:bg-emerald-400 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-emerald-400/50 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100;
+  }
+
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:bg-emerald-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100;
   }
 
   .btn-navy {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:bg-forest-800 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100;
   }
 
   .btn-blue {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brandBlue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brandBlue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:bg-forest-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-emerald-500/40 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:scale-[1.02] hover:border-emerald-300 hover:bg-emerald-50/70 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-emerald-500/30 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:scale-[1.03] hover:border-emerald-300/60 hover:bg-white/20 active:scale-[0.98];
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-semibold text-rose-700 transition-all duration-200 hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500/30 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brandBlue-500 focus:outline-none focus:ring-2 focus:ring-brandBlue-500/20;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
   }
 
   .label-text {
@@ -75,21 +100,42 @@
   }
 }
 
-/* Custom subtle scrollbar */
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  border-radius: 2px;
+  background-color: #34d399;
+  animation: blinkCursor 1s infinite;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #eff5fc;
+  background: #f4faf7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bfd3ec;
+  background: #9fd8be;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #92b2dc;
+  background: #10b981;
 }

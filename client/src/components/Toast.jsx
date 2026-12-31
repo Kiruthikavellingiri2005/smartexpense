@@ -28,7 +28,7 @@ export function ToastProvider({ children }) {
             toast.type === 'error'
               ? 'border-rose-200 bg-rose-50 text-rose-800'
               : toast.type === 'info'
-                ? 'border-blue-200 bg-blue-50 text-navy-900'
+                ? 'border-emerald-200 bg-emerald-50 text-navy-900'
                 : 'border-emerald-200 bg-emerald-50 text-emerald-900';
 
           const Icon =

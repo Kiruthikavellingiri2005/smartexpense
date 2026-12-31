@@ -137,7 +137,7 @@ export default function ExpensesPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-blue-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <thead className="bg-emerald-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 <tr>
                   <th className="px-5 py-3.5">Expense</th>
                   <th className="px-4 py-3.5">Group</th>
@@ -148,9 +148,9 @@ export default function ExpensesPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-50">
+              <tbody className="divide-y divide-slate-100">
                 {expenses.map((exp) => (
-                  <tr key={exp._id} className="transition hover:bg-blue-50/35">
+                  <tr key={exp._id} className="transition hover:bg-emerald-50/35">
                     <td className="px-5 py-3.5">
                       <p className="font-semibold text-navy-900">{exp.title}</p>
                       <p className="text-xs text-slate-500">{formatDate(exp.date)}</p>
@@ -189,7 +189,7 @@ export default function ExpensesPage() {
                             setEditingExpense(exp);
                             setShowExpenseModal(true);
                           }}
-                          className="rounded-lg border border-blue-200 p-1.5 text-brandBlue-700 hover:bg-blue-50"
+                          className="rounded-lg border border-emerald-200 p-1.5 text-brandBlue-700 hover:bg-emerald-50"
                           title="Edit"
                         >
                           <Pencil className="h-3.5 w-3.5" />

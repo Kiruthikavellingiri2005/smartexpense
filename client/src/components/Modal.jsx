@@ -16,11 +16,11 @@ export default function Modal({ isOpen, onClose, title, subtitle, children, maxW
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-sm">
       <div
-        className={`relative flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-2xl`}
+        className={`relative flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl`}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-start justify-between border-b border-blue-100 bg-gradient-to-r from-blue-50/80 via-white to-white px-6 py-4">
+        <div className="flex items-start justify-between border-b border-slate-200/80 bg-gradient-to-r from-blue-50/80 via-white to-white px-6 py-4">
           <div>
             <h2 className="text-lg font-bold text-navy-900">{title}</h2>
             {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
@@ -28,7 +28,7 @@ export default function Modal({ isOpen, onClose, title, subtitle, children, maxW
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-blue-100/70 hover:text-navy-900"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-emerald-100/70 hover:text-navy-900"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />

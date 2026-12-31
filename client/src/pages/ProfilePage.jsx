@@ -33,13 +33,13 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div className="bg-blue-banner flex items-center gap-4 rounded-3xl p-6 text-white shadow-card">
+      <div className="bg-emerald-hero flex items-center gap-4 rounded-3xl p-6 text-white shadow-card">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-400 text-xl font-extrabold text-navy-950 shadow-lg">
           {getInitials(user?.name)}
         </div>
         <div>
           <h2 className="text-xl font-extrabold">{user?.name}</h2>
-          <p className="text-sm text-blue-100">{user?.email}</p>
+          <p className="text-sm text-emerald-100">{user?.email}</p>
           <p className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
             <ShieldCheck className="h-3.5 w-3.5" />
             {user?.upiId ? `UPI ID configured: ${user.upiId}` : 'No UPI ID configured yet'}

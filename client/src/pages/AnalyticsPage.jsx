@@ -68,7 +68,7 @@ export default function AnalyticsPage() {
       {
         label: 'Monthly Spending (₹)',
         data: monthlyData.map((m) => m.total),
-        backgroundColor: '#1D4ED8',
+        backgroundColor: '#064E3B',
         hoverBackgroundColor: '#10B981',
         borderRadius: 10,
         maxBarThickness: 44,
@@ -79,10 +79,14 @@ export default function AnalyticsPage() {
   const barOptions = {
     responsive: true,
     maintainAspectRatio: false,
+    animation: {
+      duration: 1100,
+      easing: 'easeOutQuart',
+    },
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#0B1F3A',
+        backgroundColor: '#0A0F0D',
         padding: 12,
         cornerRadius: 10,
         callbacks: {
@@ -97,7 +101,7 @@ export default function AnalyticsPage() {
       },
       y: {
         beginAtZero: true,
-        grid: { color: '#E2EBF6' },
+        grid: { color: '#E2EEE8' },
         ticks: {
           color: '#64748B',
           callback: (val) => `₹${val}`,
@@ -123,6 +127,12 @@ export default function AnalyticsPage() {
     responsive: true,
     maintainAspectRatio: false,
     cutout: '64%',
+    animation: {
+      animateRotate: true,
+      animateScale: true,
+      duration: 1200,
+      easing: 'easeOutQuart',
+    },
     plugins: {
       legend: {
         position: 'bottom',
@@ -134,7 +144,7 @@ export default function AnalyticsPage() {
         },
       },
       tooltip: {
-        backgroundColor: '#0B1F3A',
+        backgroundColor: '#0A0F0D',
         padding: 12,
         cornerRadius: 10,
         callbacks: {
@@ -258,7 +268,7 @@ export default function AnalyticsPage() {
               {categoryData.map((c) => (
                 <div
                   key={c.category}
-                  className="rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50/40 to-white p-4"
+                  className="rounded-xl border border-slate-200/80 bg-gradient-to-br from-blue-50/40 to-white p-4"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-xs font-bold text-navy-900">
@@ -273,7 +283,7 @@ export default function AnalyticsPage() {
                   <p className="mt-2 text-lg font-extrabold text-navy-900">
                     {formatCurrency(c.total)}
                   </p>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-blue-100">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-emerald-100">
                     <div
                       className="h-full rounded-full"
                       style={{

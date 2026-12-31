@@ -4,24 +4,40 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#071529',
-          900: '#0B1F3A',
-          800: '#102A4C',
-          700: '#173A66',
-          600: '#1F4E87',
+        ink: {
+          DEFAULT: '#0A0F0D',
+          soft: '#16201C',
+          muted: '#4B5A53',
         },
-        brandBlue: {
-          50: '#EFF6FF',
-          100: '#DBEAFE',
-          200: '#BFDBFE',
-          500: '#2563EB',
-          600: '#1D4ED8',
-          700: '#1E40AF',
+        forest: {
+          950: '#041A10',
+          900: '#052E16',
+          800: '#064E3B',
+          700: '#065F46',
+          600: '#047857',
         },
         emerald: {
           50: '#ECFDF5',
           100: '#D1FAE5',
+          200: '#A7F3D0',
+          300: '#6EE7B7',
+          400: '#34D399',
+          500: '#10B981',
+          600: '#059669',
+          700: '#047857',
+        },
+        // Keep subtle navy/brandBlue aliases mapped cleanly so any utility stays harmonious
+        navy: {
+          950: '#041A10',
+          900: '#0A0F0D',
+          800: '#052E16',
+          700: '#064E3B',
+          600: '#065F46',
+        },
+        brandBlue: {
+          50: '#ECFDF5',
+          100: '#D1FAE5',
+          200: '#A7F3D0',
           500: '#10B981',
           600: '#059669',
           700: '#047857',
@@ -29,10 +45,12 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        heading: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 3px rgba(11, 31, 58, 0.05), 0 6px 20px rgba(37, 99, 235, 0.04)',
-        cardHover: '0 4px 10px rgba(11, 31, 58, 0.08), 0 12px 28px rgba(37, 99, 235, 0.08)',
+        card: '0 2px 10px rgba(5, 46, 22, 0.05), 0 10px 30px rgba(10, 15, 13, 0.04)',
+        cardHover: '0 10px 28px rgba(5, 46, 22, 0.11), 0 20px 44px rgba(16, 185, 129, 0.12)',
+        glass: '0 8px 32px rgba(0, 0, 0, 0.25)',
       },
     },
   },

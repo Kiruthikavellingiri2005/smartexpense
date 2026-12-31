@@ -1,22 +1,24 @@
-import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import Sidebar from './Sidebar';
-import Topbar from './Topbar';
+import Navbar from './Navbar';
 import Footer from './Footer';
 
-export default function Layout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
+/**
+ * Full-width real website layout shell: Sticky Header -> Full-width Main -> Full Footer.
+ */
+export default function Layout({ fullBleed = false }) {
   return (
-    <div className="flex min-h-screen bg-app-surface">
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onOpenMenu={() => setSidebarOpen(true)} />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <Outlet />
-        </main>
-        <Footer variant="app" />
-      </div>
+    <div className="flex min-h-screen flex-col bg-app-surface">
+      <Navbar />
+      <main
+        className={
+          fullBleed
+            ? 'w-full flex-1'
+            : 'mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8'
+        }
+      >
+        <Outlet />
+      </main>
+      <Footer />
     </div>
   );
 }

@@ -58,8 +58,8 @@ export default function UpiPayModal({ isOpen, onClose, transaction, groupId, gro
     >
       <div className="space-y-4">
         {/* Summary Card */}
-        <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-navy-900 to-brandBlue-700 p-5 text-white">
-          <p className="text-xs font-medium uppercase tracking-wider text-blue-200">
+        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-navy-900 to-brandBlue-700 p-5 text-white">
+          <p className="text-xs font-medium uppercase tracking-wider text-emerald-200">
             Recommended Transfer
           </p>
           <p className="mt-2 text-lg font-bold">
@@ -85,7 +85,7 @@ export default function UpiPayModal({ isOpen, onClose, transaction, groupId, gro
 
         {/* UPI Details */}
         {to.upiId && upiLink ? (
-          <div className="space-y-3 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
+          <div className="space-y-3 rounded-xl border border-slate-200/80 bg-emerald-50/50 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -139,7 +139,7 @@ export default function UpiPayModal({ isOpen, onClose, transaction, groupId, gro
         )}
 
         {/* Manual Settlement Recording */}
-        <div className="space-y-3 border-t border-blue-100 pt-4">
+        <div className="space-y-3 border-t border-slate-200/80 pt-4">
           <p className="text-xs font-bold uppercase tracking-wider text-navy-900">
             Already Paid? Record Manually
           </p>

@@ -1,79 +1,129 @@
 import { Link } from 'react-router-dom';
-import { Wallet, ShieldAlert } from 'lucide-react';
+import {
+  Wallet,
+  Github,
+  Linkedin,
+  Twitter,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldAlert,
+} from 'lucide-react';
 
-const FOOTER_LINKS = [
-  { to: '/', label: 'Dashboard' },
-  { to: '/groups', label: 'Groups' },
-  { to: '/expenses', label: 'Expenses' },
-  { to: '/settlements', label: 'Settlements' },
-  { to: '/analytics', label: 'Analytics' },
-  { to: '/profile', label: 'Profile' },
-];
-
-export default function Footer({ variant = 'app' }) {
-  const year = new Date().getFullYear();
-
+export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-blue-100 bg-gradient-to-r from-white via-blue-50/40 to-white">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-          {/* Brand */}
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-emerald-400 shadow-sm">
-              <Wallet className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-navy-900">
-                Smart Expense Splitter &amp; Group Wallet
-              </p>
-              <p className="text-[11px] text-slate-500">
-                &copy; {year} Smart Expense Splitter. All rights reserved.
-              </p>
-            </div>
+    <footer className="mt-auto border-t border-emerald-900/20 bg-ink text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1: About SmartExpense */}
+          <div className="space-y-4">
+            <Link to="/home" className="inline-flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-ink shadow-md">
+                <Wallet className="h-5 w-5" />
+              </div>
+              <span className="font-heading text-xl font-extrabold tracking-tight text-white">
+                Smart<span className="text-emerald-400">Expense</span>
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              A modern group expense splitter and shared wallet built to keep trips, roommates, and
+              teams crystal clear on every rupee — with greedy debt simplification and instant UPI
+              links.
+            </p>
           </div>
 
-          {/* Quick Links */}
-          {variant === 'app' ? (
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600"
-            >
-              {FOOTER_LINKS.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="transition hover:text-brandBlue-600"
-                >
-                  {item.label}
-                </Link>
+          {/* Column 2: Quick Links */}
+          <div>
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Quick Links
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { to: '/home', label: 'Home' },
+                { to: '/', label: 'Dashboard' },
+                { to: '/groups', label: 'Groups' },
+                { to: '/expenses', label: 'Expenses' },
+                { to: '/settlements', label: 'Settlements & UPI' },
+                { to: '/analytics', label: 'Analytics' },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="text-slate-400 transition hover:translate-x-0.5 hover:text-emerald-400"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
               ))}
-            </nav>
-          ) : (
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600"
-            >
-              <Link to="/login" className="transition hover:text-brandBlue-600">
-                Sign In
-              </Link>
-              <Link to="/signup" className="transition hover:text-brandBlue-600">
-                Create Account
-              </Link>
-            </nav>
-          )}
+            </ul>
+          </div>
+
+          {/* Column 3: Contact */}
+          <div>
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Contact
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <span>support@smartexpense.app</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <span>+91 98765 43210</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <span>Coimbatore, Tamil Nadu, India</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Social */}
+          <div>
+            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+              Connect
+            </h3>
+            <p className="mt-4 text-sm text-slate-400">
+              Follow SmartExpense updates, releases, and finance tips.
+            </p>
+            <div className="mt-4 flex items-center gap-2.5">
+              {[
+                {
+                  href: 'https://github.com/Kiruthikavellingiri2005/smartexpense',
+                  label: 'GitHub',
+                  icon: Github,
+                },
+                { href: 'https://www.linkedin.com', label: 'LinkedIn', icon: Linkedin },
+                { href: 'https://x.com', label: 'Twitter', icon: Twitter },
+                { href: 'mailto:support@smartexpense.app', label: 'Email', icon: Mail },
+              ].map(({ href, label, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 border-t border-blue-100/80 pt-3 text-[11px] text-slate-500 sm:flex-row sm:items-center">
-          <p className="inline-flex items-center gap-1.5">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+        {/* Bottom Copyright & Disclaimer Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 md:flex-row md:items-center">
+          <p className="font-medium text-slate-300">
+            Copyright &copy; 2026 SmartExpense. All rights reserved.
+          </p>
+          <p className="inline-flex items-center gap-1.5 text-amber-300/90">
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
             <span>
-              UPI links are provided for convenience only; automatic payment verification is not
-              implemented.
+              UPI links launch your app only — automatic payment verification is not implemented.
             </span>
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-2.5 py-0.5 font-semibold text-navy-900">
-            React &bull; Node.js &bull; MongoDB
-          </span>
         </div>
       </div>
     </footer>
