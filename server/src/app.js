@@ -20,12 +20,15 @@ const createApp = () => {
 
   const defaultAllowedOrigins = [
     'http://localhost:5173',
+    'http://127.0.0.1:5173',
     'https://client-knuoex54g-kovai-cars.vercel.app',
     'https://client-iota-mocha-12.vercel.app',
   ];
 
   const allowedOriginPatterns = [
-    /^https:\/\/client-[a-z0-9-]+-kovai-cars\.vercel\.app$/i,
+    /^https:\/\/(client|smart[-_]?expense|expense[-_]?splitter)[a-z0-9-]*\.vercel\.app$/i,
+    /^https:\/\/[a-z0-9-]+-kovai-cars\.vercel\.app$/i,
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
   ];
 
   const envAllowedOrigins = (process.env.CLIENT_URL || '')
@@ -35,25 +38,40 @@ const createApp = () => {
 
   const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envAllowedOrigins]));
 
-  app.use(
-    cors({
-      origin: (origin, callback) => {
-        const cleanOrigin = normalizeOrigin(origin);
-        if (
-          !cleanOrigin ||
-          allowedOrigins.includes(cleanOrigin) ||
-          allowedOrigins.includes('*') ||
-          allowedOriginPatterns.some((pattern) => pattern.test(cleanOrigin))
-        ) {
-          return callback(null, true);
-        }
-        return callback(new Error(`Not allowed by CORS: ${cleanOrigin}`));
-      },
-      credentials: true,
-    })
-  );
+  const corsOptions = {
+    origin: (origin, callback) => {
+      const cleanOrigin = normalizeOrigin(origin);
+      if (
+        !cleanOrigin ||
+        allowedOrigins.includes(cleanOrigin) ||
+        allowedOrigins.includes('*') ||
+        allowedOriginPatterns.some((pattern) => pattern.test(cleanOrigin))
+      ) {
+        return callback(null, true);
+      }
+      console.warn(`[CORS Blocked] Origin not allowed: ${cleanOrigin}`);
+      const err = new Error(`Not allowed by CORS: ${cleanOrigin}`);
+      err.statusCode = 403;
+      return callback(err);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  };
+
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
 
   app.use(express.json({ limit: '1mb' }));
+
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      success: true,
+      service: 'Smart Expense Splitter & Group Wallet API',
+      status: 'running',
+      health: '/api/health',
+    });
+  });
 
   app.get('/api/health', (req, res) => {
     res.status(200).json({
