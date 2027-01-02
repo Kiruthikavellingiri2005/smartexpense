@@ -24,6 +24,11 @@ export default function AddMemberModal({ isOpen, onClose, groupId, onAdded }) {
     e.preventDefault();
     setError('');
 
+    if (!groupId) {
+      setError('Missing group ID. Please reload the group page and try again.');
+      return;
+    }
+
     if (!name.trim() && !email.trim()) {
       setError('Enter a member name or the email of a registered user.');
       return;
@@ -31,11 +36,12 @@ export default function AddMemberModal({ isOpen, onClose, groupId, onAdded }) {
 
     setSubmitting(true);
     try {
-      const { data } = await api.post(`/groups/${groupId}/members`, {
-        name: name.trim(),
-        email: email.trim(),
-        upiId: upiId.trim(),
-      });
+      const payload = {};
+      if (name.trim()) payload.name = name.trim();
+      if (email.trim()) payload.email = email.trim();
+      if (upiId.trim()) payload.upiId = upiId.trim();
+
+      const { data } = await api.post(`/groups/${groupId}/members`, payload);
       showToast(data.message || 'Member added!');
       onAdded(data.member);
       onClose();

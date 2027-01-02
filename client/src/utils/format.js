@@ -31,3 +31,17 @@ export function getInitials(name = '') {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
+
+export function formatDuration(seconds = 0) {
+  const total = Math.max(0, Math.round(Number(seconds) || 0));
+  if (!total) return '';
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+export function formatFileSize(bytes = 0) {
+  const num = Number(bytes) || 0;
+  if (num < 1024 * 1024) return `${(num / 1024).toFixed(0)} KB`;
+  return `${(num / (1024 * 1024)).toFixed(1)} MB`;
+}

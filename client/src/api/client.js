@@ -51,7 +51,17 @@ api.interceptors.response.use(
   }
 );
 
-export const getErrorMessage = (error, fallback = 'Something went wrong. Please try again.') =>
-  error?.response?.data?.message || error?.message || fallback;
+export const getErrorMessage = (error, fallback = 'Something went wrong. Please try again.') => {
+  if (error?.response?.data?.message) {
+    return error.response.data.message;
+  }
+  if (error?.code === 'ECONNABORTED') {
+    return 'Server took too long to respond (Render may be waking up). Please wait a few seconds and try again.';
+  }
+  if (error?.message === 'Network Error' || !error?.response) {
+    return 'Cannot reach the API server right now. It may be waking up on Render or blocked by CORS — please wait a few seconds and retry.';
+  }
+  return error?.message || fallback;
+};
 
 export default api;

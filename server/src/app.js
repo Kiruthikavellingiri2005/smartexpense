@@ -8,6 +8,7 @@ const groupRoutes = require('./routes/groupRoutes');
 const expenseRoutes = require('./routes/expenseRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
 const settlementRoutes = require('./routes/settlementRoutes');
+const videoRoutes = require('./routes/videoRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const createApp = () => {
@@ -23,6 +24,10 @@ const createApp = () => {
     'https://client-iota-mocha-12.vercel.app',
   ];
 
+  const allowedOriginPatterns = [
+    /^https:\/\/client-[a-z0-9-]+-kovai-cars\.vercel\.app$/i,
+  ];
+
   const envAllowedOrigins = (process.env.CLIENT_URL || '')
     .split(',')
     .map(normalizeOrigin)
@@ -34,7 +39,12 @@ const createApp = () => {
     cors({
       origin: (origin, callback) => {
         const cleanOrigin = normalizeOrigin(origin);
-        if (!cleanOrigin || allowedOrigins.includes(cleanOrigin) || allowedOrigins.includes('*')) {
+        if (
+          !cleanOrigin ||
+          allowedOrigins.includes(cleanOrigin) ||
+          allowedOrigins.includes('*') ||
+          allowedOriginPatterns.some((pattern) => pattern.test(cleanOrigin))
+        ) {
           return callback(null, true);
         }
         return callback(new Error(`Not allowed by CORS: ${cleanOrigin}`));
@@ -60,6 +70,7 @@ const createApp = () => {
   app.use('/api/expenses', expenseRoutes);
   app.use('/api/analytics', analyticsRoutes);
   app.use('/api/settlements', settlementRoutes);
+  app.use('/api/videos', videoRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

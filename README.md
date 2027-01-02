@@ -154,6 +154,21 @@ npm run dev
 ```
 Open your browser and visit: **http://localhost:5173**
 
+### Optional: Enable Group Videos (Supabase Storage)
+The **Videos** feature uploads video files directly from the browser to **Supabase Storage** using signed URLs and stores metadata, likes, and comments in **MongoDB**:
+1. Create a free project at [Supabase](https://supabase.com/).
+2. Go to **Storage** → **New Bucket** → create a **private** bucket named `group-videos` (recommended so only group members receive signed playback URLs).
+3. Go to **Project Settings** → **API** and copy:
+   - **Project URL** → `SUPABASE_URL`
+   - **service_role** secret key → `SUPABASE_SERVICE_ROLE_KEY` *(keep secret — backend only, never put in `client/`)*
+4. Add these variables to `server/.env` (locally) and to **Render → Environment Variables** (production):
+   ```env
+   SUPABASE_URL=https://your-project-ref.supabase.co
+   SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+   SUPABASE_STORAGE_BUCKET=group-videos
+   SUPABASE_STORAGE_PUBLIC=false
+   ```
+
 ---
 
 ## Running Automated Tests

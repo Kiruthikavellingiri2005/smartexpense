@@ -13,6 +13,9 @@ import ExpensesPage from './pages/ExpensesPage';
 import SettlementsPage from './pages/SettlementsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import ProfilePage from './pages/ProfilePage';
+import VideosPage from './pages/VideosPage';
+import VideoUploadPage from './pages/VideoUploadPage';
+import VideoWatchPage from './pages/VideoWatchPage';
 import LoadingSpinner from './components/LoadingSpinner';
 
 function IndexRoute() {
@@ -64,6 +67,9 @@ export default function App() {
               <Route path="/expenses" element={<ExpensesPage />} />
               <Route path="/settlements" element={<SettlementsPage />} />
               <Route path="/analytics" element={<AnalyticsPage />} />
+              <Route path="/videos" element={<VideosPage />} />
+              <Route path="/videos/upload" element={<VideoUploadPage />} />
+              <Route path="/videos/:videoId" element={<VideoWatchPage />} />
               <Route path="/profile" element={<ProfilePage />} />
             </Route>
 

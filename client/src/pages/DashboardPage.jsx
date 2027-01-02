@@ -13,6 +13,11 @@ import {
   IndianRupee,
   CheckCircle2,
   Sparkles,
+  Video,
+  Upload,
+  Play,
+  ThumbsUp,
+  MessageSquare,
 } from 'lucide-react';
 import api, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -42,6 +47,29 @@ export default function DashboardPage() {
   const [showGroupModal, setShowGroupModal] = useState(false);
   const [showExpenseModal, setShowExpenseModal] = useState(false);
   const [selectedTxn, setSelectedTxn] = useState(null);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [videos, setVideos] = useState([]);
+  const [videosLoading, setVideosLoading] = useState(false);
+  const [videosLoaded, setVideosLoaded] = useState(false);
+
+  const loadVideos = useCallback(async () => {
+    setVideosLoading(true);
+    try {
+      const { data } = await api.get('/videos');
+      setVideos(data.videos || []);
+      setVideosLoaded(true);
+    } catch {
+      // Keep Overview unaffected if videos fail to load
+    } finally {
+      setVideosLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (activeTab === 'videos' && !videosLoaded) {
+      loadVideos();
+    }
+  }, [activeTab, videosLoaded, loadVideos]);
 
   const loadData = useCallback(async () => {
     setError('');
@@ -236,6 +264,136 @@ export default function DashboardPage() {
 
       {/* MAIN CONTENT BAND */}
       <section className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        {/* Dashboard Tabs: Overview | Videos */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="inline-flex rounded-2xl border border-slate-200 bg-slate-50 p-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab('overview')}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition-all duration-200 ${
+                activeTab === 'overview'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-slate-600 hover:text-ink'
+              }`}
+            >
+              <Wallet className="h-4 w-4" />
+              Overview
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('videos')}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold transition-all duration-200 ${
+                activeTab === 'videos'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-ink'
+              }`}
+            >
+              <Video className="h-4 w-4" />
+              Videos
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link to="/videos/upload" className="btn-secondary py-2 text-xs">
+              <Upload className="h-3.5 w-3.5" />
+              Upload Video
+            </Link>
+            <Link to="/videos" className="btn-emerald py-2 text-xs">
+              Open Video Feed
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {activeTab === 'videos' ? (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="font-heading text-2xl font-extrabold tracking-tight text-ink">
+                  Group Videos
+                </h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Private videos shared across your groups — only group members can watch.
+                </p>
+              </div>
+              <Link
+                to="/videos"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline"
+              >
+                See all videos <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            {videosLoading ? (
+              <LoadingSpinner label="Loading group videos..." />
+            ) : videos.length > 0 ? (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {videos.slice(0, 6).map((v) => (
+                  <Link
+                    key={v._id}
+                    to={`/videos/${v._id}`}
+                    className="card-lift group overflow-hidden"
+                  >
+                    <div className="relative aspect-video bg-ink">
+                      {v.videoUrl ? (
+                        <video
+                          src={`${v.videoUrl}#t=0.5`}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-emerald-300/60">
+                          <Video className="h-10 w-10" />
+                        </div>
+                      )}
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/40">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-ink shadow-md transition group-hover:scale-110">
+                          <Play className="ml-0.5 h-5 w-5 fill-current" />
+                        </span>
+                      </div>
+                      <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                        {v.groupName}
+                      </span>
+                    </div>
+                    <div className="p-4">
+                      <h3 className="line-clamp-1 font-heading text-sm font-bold text-ink group-hover:text-emerald-700">
+                        {v.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {v.uploadedBy?.name} • {formatDate(v.createdAt)}
+                      </p>
+                      <div className="mt-3 flex items-center gap-4 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <ThumbsUp className="h-3.5 w-3.5" />
+                          {v.likeCount || 0}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MessageSquare className="h-3.5 w-3.5" />
+                          {v.commentCount || 0}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                icon={Video}
+                title="No group videos yet"
+                description="Upload a trip video or shared clip so your group members can watch, like, and comment."
+                action={
+                  <Link to="/videos/upload" className="btn-emerald">
+                    <Upload className="h-4 w-4" />
+                    Upload First Video
+                  </Link>
+                }
+              />
+            )}
+          </div>
+        ) : (
+        <>
         {error && (
           <div className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm text-rose-700">
             {error}
@@ -473,6 +631,8 @@ export default function DashboardPage() {
               </ScrollReveal>
             </div>
           </>
+        )}
+        </>
         )}
       </section>
 

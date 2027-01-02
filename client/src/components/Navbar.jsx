@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/groups', label: 'Groups' },
   { to: '/expenses', label: 'Expenses' },
+  { to: '/videos', label: 'Videos' },
   { to: '/analytics', label: 'Analytics' },
 ];
 

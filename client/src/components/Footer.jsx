@@ -43,6 +43,7 @@ export default function Footer() {
                 { to: '/', label: 'Dashboard' },
                 { to: '/groups', label: 'Groups' },
                 { to: '/expenses', label: 'Expenses' },
+                { to: '/videos', label: 'Videos' },
                 { to: '/settlements', label: 'Settlements & UPI' },
                 { to: '/analytics', label: 'Analytics' },
               ].map((item) => (
